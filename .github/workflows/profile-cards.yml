@@ -23,9 +23,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: python -m pip install --disable-pip-version-check Pillow
+      - run: npm run fetch
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: python profile/make_portrait.py
+      - run: npm run render
       - name: Commit generated profile
         run: |
           git config user.name "github-actions[bot]"
