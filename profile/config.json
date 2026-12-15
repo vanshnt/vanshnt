@@ -1,0 +1,20 @@
+{
+  "githubUsername":"vanshnt",
+  "name":"VANSH",
+  "role":"MCA student building software, creative tools & Android experiences",
+  "location":"Pune, India",
+  "about":[
+    "Building Belutify, an Android music client focused on reliable playback and thoughtful UX.",
+    "Exploring Java, Python, web development and practical AI workflows.",
+    "Making small tools that solve everyday problems, from study workflows to productivity.",
+    "BCA graduate now pursuing MCA at IMCC, Pune."
+  ],
+  "stack":["Kotlin","Java","Python","JavaScript","HTML","CSS","MySQL","Git","GitHub","Android"],
+  "projects":[
+    {"name":"Belutify","url":"https://github.com/vanshnt/Belutify","description":"An Android music client focused on playback reliability, offline support and thoughtful UX.","language":"Kotlin"},
+    {"name":"IMCC Notes Bulk Downloader","url":"https://github.com/vanshnt/pdf-maxxing","description":"A Chrome extension to bulk-download and organise notes from the IMCC student portal.","language":"JavaScript"},
+    {"name":"To-Do List","url":"https://github.com/vanshnt/web_todo-_list","description":"A browser-based task manager built with HTML, CSS and JavaScript.","language":"JavaScript"},
+    {"name":"Password Manager","url":"https://github.com/vanshnt/password_manager","description":"A password manager project with web and terminal-based implementations.","language":"Java"}
+  ],
+  "links":{"github":"https://github.com/vanshnt","linkedin":"https://www.linkedin.com/in/vansh-bijwani-290856271"}
+}
