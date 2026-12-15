@@ -1,20 +1,23 @@
 {
-  "githubUsername":"vanshnt",
-  "name":"VANSH",
-  "role":"MCA student building software, creative tools & Android experiences",
-  "location":"Pune, India",
-  "about":[
-    "Building Belutify, an Android music client focused on reliable playback and thoughtful UX.",
-    "Exploring Java, Python, web development and practical AI workflows.",
-    "Making small tools that solve everyday problems, from study workflows to productivity.",
-    "BCA graduate now pursuing MCA at IMCC, Pune."
+  "githubUsername": "vanshnt",
+  "name": "VANSH",
+  "headline": "DEVELOPER IN PROGRESS",
+  "role": "MCA STUDENT  /  SOFTWARE BUILDER  /  CREATOR",
+  "location": "PUNE, INDIA",
+  "about": [
+    "MCA student at IMCC, Pune. BCA graduate.",
+    "Building Android experiences and useful tools.",
+    "Interested in product thinking, clean UX and practical engineering."
   ],
-  "stack":["Kotlin","Java","Python","JavaScript","HTML","CSS","MySQL","Git","GitHub","Android"],
-  "projects":[
-    {"name":"Belutify","url":"https://github.com/vanshnt/Belutify","description":"An Android music client focused on playback reliability, offline support and thoughtful UX.","language":"Kotlin"},
-    {"name":"IMCC Notes Bulk Downloader","url":"https://github.com/vanshnt/pdf-maxxing","description":"A Chrome extension to bulk-download and organise notes from the IMCC student portal.","language":"JavaScript"},
-    {"name":"To-Do List","url":"https://github.com/vanshnt/web_todo-_list","description":"A browser-based task manager built with HTML, CSS and JavaScript.","language":"JavaScript"},
-    {"name":"Password Manager","url":"https://github.com/vanshnt/password_manager","description":"A password manager project with web and terminal-based implementations.","language":"Java"}
+  "stack": ["KOTLIN", "JAVA", "PYTHON", "JAVASCRIPT", "HTML", "CSS", "MYSQL", "ANDROID", "GIT"],
+  "projects": [
+    {"name":"BELUTIFY","url":"https://github.com/vanshnt/Belutify","description":"Android music client focused on reliable playback, offline support and thoughtful UX.","language":"KOTLIN"},
+    {"name":"IMCC NOTES DOWNLOADER","url":"https://github.com/vanshnt/pdf-maxxing","description":"Chrome extension to bulk-download and organise notes from the IMCC student portal.","language":"JAVASCRIPT"},
+    {"name":"TO-DO LIST","url":"https://github.com/vanshnt/web_todo-_list","description":"A lightweight browser-based task manager.","language":"JAVASCRIPT"},
+    {"name":"PASSWORD MANAGER","url":"https://github.com/vanshnt/password_manager","description":"Password manager project with web and terminal implementations.","language":"JAVA"}
   ],
-  "links":{"github":"https://github.com/vanshnt","linkedin":"https://www.linkedin.com/in/vansh-bijwani-290856271"}
+  "links": {
+    "github": "https://github.com/vanshnt",
+    "linkedin": "https://www.linkedin.com/in/vansh-bijwani-290856271"
+  }
 }

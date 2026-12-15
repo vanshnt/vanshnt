@@ -1,28 +1,75 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
-const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,"..");
-const cfg=JSON.parse(await fs.readFile(path.join(here,"config.json"),"utf8"));
-let data={};try{data=JSON.parse(await fs.readFile(path.join(here,"data/github.json"),"utf8"));}catch{}
-const out=path.join(here,"cards");await fs.mkdir(out,{recursive:true});
-const T={light:{bg:"#FBF3EC",border:"#EAD3CC",fg:"#1E0B0C",muted:"#7A5E5A",s:["#F1E2DD","#F7C6BF","#F08A80","#E1141A","#9A0B10"]},dark:{bg:"#140A0B",border:"#2E1A1C",fg:"#FBF3EC",muted:"#A98F8B",s:["#24100F","#5A0D12","#9A1218","#E1141A","#FF5A5E"]}};
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const r=(x,y,w,h,c,rx=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}"/>`;
-const t=(x,y,s,z=15,c="FG",weight=500)=>`<text x="${x}" y="${y}" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="${z}" font-weight="${weight}" fill="${c}">${esc(s)}</text>`;
-const sq=(x,y,n,l,m)=>r(x,y,n,n,T[m].s[l],3);
-async function card(name,w,h,fn){for(const m of ["light","dark"]){const q=T[m],body=fn(m);const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>.pixel{animation:float 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes float{0%,100%{opacity:.6;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.pixel{animation:none;opacity:1;transform:none}}</style><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="22" fill="${q.bg}" stroke="${q.border}" stroke-width="2"/>${body.replaceAll("FG",q.fg).replaceAll("MUTED",q.muted)}</svg>`;await fs.writeFile(path.join(out,`${name}-${m}.svg`),s);}}
-await card("header",1280,330,m=>{let p="";for(let y=0;y<12;y++)for(let x=0;x<18;x++)p+=`<g class="pixel" style="animation-delay:${(x+y)*.025}s">${sq(48+x*14,56+y*14,10,(x*3+y*2)%5,m)}</g>`;return p+t(360,118,cfg.name,54,"FG",800)+t(364,164,cfg.role,18,"MUTED")+t(364,204,cfg.location.toUpperCase(),13,"MUTED",700)+t(48,284,"BUILDING THINGS. LEARNING LOUDLY. ITERATING ALWAYS.",13,"FG",700);});
-await card("about",1280,250,m=>t(48,38,"01 / ABOUT",12,"MUTED",700)+cfg.about.map((v,i)=>sq(48,68+i*42,12,(i+2)%5,m)+t(74,80+i*42,v,14,i?"MUTED":"FG",i?450:650)).join(""));
-await card("stack",1280,180,m=>t(48,38,"02 / TOOLKIT",12,"MUTED",700)+cfg.stack.map((v,i)=>{const x=48+i%5*238,y=66+Math.floor(i/5)*48;return r(x,y,208,32,T[m].bg,8)+sq(x+12,y+10,12,i%5,m)+t(x+34,y+22,v,13,"FG",600);}).join(""));
-const a=data.totals||{};
-await card("stats",630,250,m=>{const v=[["PUBLIC REPOS",a.publicRepos],["FOLLOWERS",a.followers],["STARS",a.stars],["FORKS",a.forks]];return t(32,38,"03 / GITHUB SNAPSHOT",12,"MUTED",700)+v.map(([n,x],i)=>{const px=36+i*148;return sq(px,94,34,i+1,m)+t(px,158,x??"—",24,"FG",800)+t(px,184,n,10,"MUTED",700);}).join("")+t(32,224,data.fetchedAt?`UPDATED ${data.fetchedAt.slice(0,10)}`:"LIVE DATA PENDING",10,"MUTED");});
-await card("languages",630,250,m=>{const ls=data.languages||[];return t(32,38,"04 / LANGUAGES",12,"MUTED",700)+(ls.length?ls.slice(0,5).map(([n,v],i)=>sq(36,64+i*32,12,i,m)+t(60,76+i*32,n,13,"FG",600)+t(560,76+i*32,v,12,"MUTED",600)).join(""):t(36,100,"Language stats appear after the first workflow run.",13,"MUTED"));});
-await card("streak",1280,190,m=>{const ds=data.calendar||[];let cells="";for(let i=0;i<364;i++){const d=ds[ds.length-364+i],n=d?.count||0,l=n===0?0:n<3?1:n<6?2:n<10?3:4;cells+=sq(42+i%52*22,62+Math.floor(i/52)*16,12,l,m);}return t(42,36,"05 / CONTRIBUTION MAP",12,"MUTED",700)+cells+t(42,174,ds.length?"Public contribution activity":"Contribution activity will appear when GitHub exposes it.",10,"MUTED");});
-await card("projects-heading",1280,90,m=>t(42,54,"06 / SELECTED PROJECTS",18,"FG",800)+t(920,54,"CLICK A CARD TO EXPLORE",11,"MUTED",600));
-for(let i=0;i<cfg.projects.length;i++){const p=cfg.projects[i];await card(`project-${i+1}`,630,220,m=>t(30,40,`0${i+1} / PROJECT`,10,"MUTED",700)+t(30,84,p.name,22,"FG",800)+t(30,122,p.description.slice(0,70),12,"MUTED")+t(30,144,p.description.slice(70,140),12,"MUTED")+sq(30,174,10,i+1,m)+t(50,184,p.language,11,"FG",650));}
-await card("links",1280,100,m=>t(42,18,"07 / FIND ME",10,"MUTED",700)+Object.keys(cfg.links).map((n,i)=>{const x=42+i*300;return r(x,30,260,40,T[m].bg,10)+t(x+18,56,n.toUpperCase(),12,"FG",700);}).join(""));
-await card("footer",1280,100,m=>t(42,46,"$ git push origin main",13,"MUTED",600)+t(920,46,"STILL BUILDING. STILL IMPROVING.",11,"FG",700));
-const pic=(n,a,w="100%")=>`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img src="profile/cards/${n}-light.svg" width="${w}" alt="${esc(a)}"></picture>`;
-const p=cfg.projects.map((v,i)=>`<a href="${v.url}">${pic("project-"+(i+1),v.name)}</a>`);
-const md=`<!-- Generated by profile/render.mjs. Edit profile/config.json and run the workflow. -->\n${pic("header","Vansh — MCA student and software builder")}\n${pic("about","About Vansh")}\n${pic("stack","Technology toolkit")}\n<p align="center">${pic("stats","GitHub statistics","49%")}${pic("languages","Languages","49%")}</p>\n${pic("streak","Contribution map")}\n${pic("projects-heading","Selected projects")}\n<table><tr><td width="50%">${p[0]}</td><td width="50%">${p[1]}</td></tr><tr><td width="50%">${p[2]}</td><td width="50%">${p[3]}</td></tr></table>\n${pic("links","Social links")}\n<p align="center"><a href="${cfg.links.linkedin}">LinkedIn</a> · <a href="${cfg.links.github}">GitHub</a></p>\n${pic("footer","Footer")}\n`;
-await fs.writeFile(path.join(root,"README.md"),md);console.log("Rendered README and 26 theme-aware SVG cards.");
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "..");
+const cfg = JSON.parse(await fs.readFile(path.join(here, "config.json"), "utf8"));
+let data = {};
+try { data = JSON.parse(await fs.readFile(path.join(here, "data/github.json"), "utf8")); } catch {}
+const out = path.join(here, "cards");
+await fs.mkdir(out, { recursive: true });
+const C = { bg:"#070707", panel:"#101010", line:"#292020", red:"#ff2638", dim:"#a7a0a0", white:"#f4eeee", muted:"#71696a" };
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rect = (x,y,w,h,fill,rx=0,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${extra}/>`;
+const text = (x,y,value,size=16,fill=C.white,weight=500,extra="") => `<text x="${x}" y="${y}" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="${size}" font-weight="${weight}" fill="${fill}" ${extra}>${esc(value)}</text>`;
+const base = (w,h,body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#1b1516" stroke-width="1"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${rect(0,0,w,h,C.bg)}${body}</svg>`;
+async function write(name,svg){await fs.writeFile(path.join(out,name),svg);}
+const avatar = data.profile?.avatar || "https://github.com/vanshnt.png";
+const hero = base(1200,390,
+  rect(0,0,1200,390,"url(#grid)") +
+  rect(40,38,1120,314,"none",4,`stroke="${C.line}" stroke-width="2"`) +
+  rect(64,64,310,262,C.panel,2) +
+  `<image href="${esc(avatar)}" x="80" y="80" width="278" height="230" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated" />` +
+  `<path d="M80 80H358V310H80Z" fill="none" stroke="${C.red}" stroke-width="5" stroke-dasharray="8 8" opacity=".9"/>` +
+  text(420,102,"// HELLO, WORLD",15,C.red,700) +
+  text(410,220,cfg.name,104,C.red,900,`letter-spacing="-7" filter="url(#glow)"`) +
+  text(420,262,cfg.headline,20,C.white,700) +
+  text(420,300,cfg.role,13,C.dim,600) +
+  text(420,330,cfg.location,13,C.muted,600) +
+  text(64,375,"[ 01 ]  PERSONAL PROFILE",10,C.muted,600)
+);
+await write("hero.svg",hero);
+const activity = data.activity || [];
+const fallback = [
+  {sha:"BELUTIFY",message:"Building an Android music client",repo:"vanshnt/Belutify"},
+  {sha:"IMCC-PDF",message:"Automating notes download workflows",repo:"vanshnt/pdf-maxxing"},
+  {sha:"WEB-TOOLS",message:"Shipping small tools for everyday problems",repo:"vanshnt/web_todo-_list"}
+];
+const rows = (activity.length ? activity : fallback).slice(0,7);
+let terminal = rect(40,28,1120,54,C.panel,5,`stroke="${C.line}"`) +
+  [0,1,2].map(i=>rect(62+i*22,48,10,10,[C.red,"#8d2630","#53232a"][i],10)).join("") +
+  text(150,64,"~/vansh  —  git log --oneline",14,C.white,700) +
+  text(1050,64,"LIVE / PUBLIC",10,C.red,700);
+terminal += rect(40,98,1120,rows.length*42+38,C.panel,5,`stroke="${C.line}"`);
+rows.forEach((item,i)=>{
+ const y=145+i*42;
+ terminal += rect(78,y-12,12,12,C.red,1) +
+   (i<rows.length-1 ? `<path d="M84 ${y}V${y+30}" stroke="${C.red}" stroke-width="2" opacity=".65"/>` : "") +
+   text(112,y,item.sha || "commit",12,C.red,700) +
+   text(235,y,(item.message || "Updated project").slice(0,88),13,C.white,600) +
+   text(1000,y,(item.repo || "").split("/").pop().slice(0,18),10,C.muted,500);
+});
+terminal += text(64,rows.length*42+164,activity.length ? "$ status: public push activity loaded" : "$ status: waiting for public push events",11,C.dim,500);
+await write("terminal.svg",base(1200,rows.length*42+190,terminal));
+let stack = rect(40,28,1120,170,C.panel,5,`stroke="${C.line}"`) +
+ text(68,68,"// TOOLKIT",13,C.red,700) +
+ text(68,106,"LANGUAGES / FRAMEWORKS / TOOLS",19,C.white,800);
+cfg.stack.forEach((item,i)=>{
+ const x=68+(i%5)*215, y=130+Math.floor(i/5)*42;
+ stack += rect(x,y,190,30,"#171313",2,`stroke="#382126"`) +
+   rect(x,y,4,30,C.red) + text(x+16,y+20,item,12,C.white,700);
+});
+await write("stack.svg",base(1200,225,stack));
+const stats = data.totals || {};
+let statBody = rect(40,28,1120,148,C.panel,5,`stroke="${C.line}"`) +
+ text(68,66,"// GITHUB SNAPSHOT",13,C.red,700);
+[["PUBLIC REPOS",stats.repos],["FOLLOWERS",stats.followers],["STARS",stats.stars],["FORKS",stats.forks]].forEach(([label,value],i)=>{
+ const x=68+i*270;
+ statBody += text(x,118,value ?? "—",31,C.white,900) + text(x,146,label,10,C.muted,700);
+});
+statBody += text(970,66,"UPDATED",9,C.muted,600) + text(970,84,(data.fetchedAt || "").slice(0,10) || "—",10,C.dim,600);
+await write("stats.svg",base(1200,205,statBody));
+await write("prompt.svg",base(280,42,text(8,29,"// PROJECTS",22,C.red,900)));
+const md = `<!-- Generated by profile/render.mjs. Edit profile/config.json and run the workflow. -->\n<div align="center">\n\n<img src="profile/cards/hero.svg" width="100%" alt="Vansh developer profile">\n\n<img src="profile/cards/terminal.svg" width="100%" alt="Recent development activity">\n\n<img src="profile/cards/stack.svg" width="100%" alt="Technology stack">\n\n## <img src="profile/cards/prompt.svg" height="22" alt="Projects">\n\n| PROJECT | WHAT IT DOES | STACK |\n|:--|:--|:--|\n${cfg.projects.map(p=>`| [**${p.name}**](${p.url}) | ${p.description} | ${p.language} |`).join("\n")}\n\n<img src="profile/cards/stats.svg" width="100%" alt="GitHub snapshot">\n\n[LINKEDIN](${cfg.links.linkedin})　/　[GITHUB](${cfg.links.github})\n\n<sub>BUILDING IN PUBLIC · LEARNING BY SHIPPING · ${new Date().getFullYear()}</sub>\n\n</div>\n`;
+await fs.writeFile(path.join(root,"README.md"),md);
+console.log("Rendered the dark terminal profile and generated SVG sections.");
