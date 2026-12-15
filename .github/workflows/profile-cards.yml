@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: python -m pip install --disable-pip-version-check Pillow
+      - run: python -m pip install --disable-pip-version-check Pillow opencv-python-headless
       - run: npm run fetch
         env:
           GITHUB_TOKEN: ${{ github.token }}
