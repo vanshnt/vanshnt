@@ -8,6 +8,7 @@ on:
       - "profile/config.json"
       - "profile/fetch.mjs"
       - "profile/render.mjs"
+      - "profile/make_portrait.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/profile-cards.yml"

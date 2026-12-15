@@ -109,5 +109,4 @@ Building Android experiences and useful tools. Interested in product thinking, c
 <sub>PORTRAIT AUTO-SYNCED FROM THE GITHUB PROFILE · LAST DATA REFRESH: ${(data.fetchedAt || "").slice(0,10)}</sub>
 `;
 await fs.writeFile(path.join(root,"README.md"),md);
-await fs.writeFile(path.join(root,"README.md"),md);
 console.log("Rendered the neon-green terminal profile and generated SVG sections.");
