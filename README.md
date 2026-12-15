@@ -1,6 +1,8 @@
 <!-- Animated pixel profile · generated assets live in profile/cards -->
 <div align="center">
 
+<img src="https://avatars.githubusercontent.com/u/139705158?v=4" width="180" alt="Vansh's GitHub profile picture">
+
 <img src="profile/cards/animated.svg" width="100%" alt="Animated neo-green pixel profile for Vansh">
 
 ### `01 / ABOUT`
