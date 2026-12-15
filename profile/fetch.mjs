@@ -21,13 +21,21 @@ const totals = {
   stars: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
   forks: repos.reduce((sum, repo) => sum + repo.forks_count, 0)
 };
-const activity = events.filter(event => event.type === "PushEvent")
+const pushActivity = events.filter(event => event.type === "PushEvent")
   .flatMap(event => (event.payload?.commits || []).map(commit => ({
     sha: (commit.sha || "").slice(0, 7),
     message: (commit.message || "").split("\n")[0].slice(0, 90),
     repo: event.repo?.name || "",
     date: event.created_at
   }))).slice(0, 7);
+// Public events can be empty even when repositories exist. Fall back to the
+// most recently updated public repositories so the activity card never looks broken.
+const activity = pushActivity.length ? pushActivity : repos.slice(0, 7).map(repo => ({
+  sha: "UPDATED",
+  message: (repo.description || `Recently updated: ${repo.name}`).slice(0, 90),
+  repo: repo.full_name,
+  date: repo.updated_at
+}));
 const data = {
   fetchedAt: new Date().toISOString(),
   profile: { avatar: user.avatar_url, bio: user.bio || "", location: user.location || cfg.location },
