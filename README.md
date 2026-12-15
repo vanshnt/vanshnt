@@ -23,6 +23,8 @@ Building Android experiences and useful tools. Interested in product thinking, c
 
 KOTLIN · JAVA · PYTHON · JAVASCRIPT · HTML · CSS · MYSQL · ANDROID · GIT
 
+<img src="profile/cards/stats.svg" width="100%" alt="GitHub stats">
+
 [LINKEDIN](https://www.linkedin.com/in/vansh-bijwani-290856271) · [GITHUB](https://github.com/vanshnt)
 
 <sub>BUILT WITH PIXELS, CODE & TOO MUCH COFFEE · 2026</sub>
