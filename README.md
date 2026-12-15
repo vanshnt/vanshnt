@@ -3,6 +3,8 @@
 
 <img src="profile/cards/hero.svg" width="100%" alt="Vansh developer profile">
 
+<img src="profile/cards/about.svg" width="100%" alt="About Vansh">
+
 <img src="profile/cards/terminal.svg" width="100%" alt="Recent development activity">
 
 <img src="profile/cards/stack.svg" width="100%" alt="Technology stack">
