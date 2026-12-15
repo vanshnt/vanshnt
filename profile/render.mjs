@@ -118,7 +118,7 @@ ${cfg.stack.join(" · ")}
 
 <img src="profile/cards/stats.svg" width="100%" alt="GitHub stats">
 
-[LINKEDIN] (${cfg.links.linkedin}) · [GITHUB] (${cfg.links.github})
+[LINKEDIN](${cfg.links.linkedin}) · [GITHUB](${cfg.links.github})
 
 <sub>BUILT WITH PIXELS, CODE & TOO MUCH COFFEE · ${new Date().getFullYear()}</sub>
 
