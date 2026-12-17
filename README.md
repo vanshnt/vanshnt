@@ -14,12 +14,15 @@ Building Android experiences and useful tools. Interested in product thinking, c
 
 <div align="center">
 
+### 01 / RECENT ACTIVITY
 
 <img src="profile/cards/terminal.svg" width="100%" alt="Recent public GitHub activity">
 
+### 02 / TOOLKIT
 
 <img src="profile/cards/stack.svg" width="100%" alt="Technology stack">
 
+### 03 / GITHUB SNAPSHOT
 
 <img src="profile/cards/stats.svg" width="100%" alt="GitHub statistics">
 
@@ -36,4 +39,4 @@ Building Android experiences and useful tools. Interested in product thinking, c
 
 [LINKEDIN](https://www.linkedin.com/in/vansh-bijwani-290856271) · [GITHUB](https://github.com/vanshnt)
 
-<sub>PORTRAIT AUTO-SYNCED FROM THE GITHUB PROFILE · LAST DATA REFRESH: 2026-12-16</sub>
+<sub>PORTRAIT AUTO-SYNCED FROM THE GITHUB PROFILE · LAST DATA REFRESH: 2026-12-17</sub>
