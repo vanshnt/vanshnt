@@ -1,17 +1,6 @@
 name: Build profile cards
 on:
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "profile/config.json"
-      - "profile/fetch.mjs"
-      - "profile/render.mjs"
-      - "profile/make_portrait.py"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/profile-cards.yml"
 permissions:
   contents: write
 jobs:

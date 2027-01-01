@@ -1,42 +1,32 @@
-<!-- Generated automatically from the current GitHub avatar and public profile data. -->
+<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=vanshnt"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=vanshnt&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/pixel-room?username=vanshnt&mode=dark&v=2026-11-11" width="100%" alt="vanshnt's pixel studio" />
+</picture></a>
 
-<div align="center">
+<sub>The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
 
-<img src="profile/cards/hero.gif" width="100%" alt="Animated pixel portrait generated from the current GitHub profile picture">
+<a href="https://github.com/vanshnt">GitHub</a> · <a href="https://www.linkedin.com/in/vansh-bijwani-290856271">LinkedIn</a>
 
-### MCA STUDENT · SOFTWARE BUILDER
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-about?username=vanshnt&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/studio-about?username=vanshnt&mode=dark&v=2026-11-11" width="100%" alt="About vanshnt: MCA student and software builder building Android experiences and useful tools" />
+</picture>
 
-Building Android experiences and useful tools. Interested in product thinking, clean UX and practical engineering.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-hud?username=vanshnt&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/pixel-hud?username=vanshnt&mode=dark&v=2026-11-11" width="100%" alt="Commits, pull requests, stars and best streak" />
+</picture>
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-header?username=vanshnt&title=%3E+Projects&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/pixel-header?username=vanshnt&title=%3E+Projects&mode=dark&v=2026-11-11" width="100%" alt="Projects" />
+</picture>
 
----
+<a href="https://github.com/vanshnt/Belutify"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-card?username=vanshnt&i=0&r=Belutify&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/pixel-card?username=vanshnt&i=0&r=Belutify&mode=dark&v=2026-11-11" width="49%" alt="Belutify: Android music client focused on reliable playback, offline support and thoughtful UX." /></picture></a> <a href="https://github.com/vanshnt/leetcode-practice"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-card?username=vanshnt&i=1&r=leetcode-practice&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/pixel-card?username=vanshnt&i=1&r=leetcode-practice&mode=dark&v=2026-11-11" width="49%" alt="leetcode-practice: Python solutions and notes for LeetCode practice problems." /></picture></a>
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-log?username=vanshnt&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/studio-log?username=vanshnt&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
+</picture>
 
-### 01 / RECENT ACTIVITY
-
-<img src="profile/cards/terminal.svg" width="100%" alt="Recent public GitHub activity">
-
-### 02 / TOOLKIT
-
-<img src="profile/cards/stack.svg" width="100%" alt="Technology stack">
-
-### 03 / GITHUB SNAPSHOT
-
-<img src="profile/cards/stats.svg" width="100%" alt="GitHub statistics">
-
-</div>
-
-### SELECTED BUILDS
-
-- [**Belutify**](https://github.com/vanshnt/Belutify) — Android music client focused on offline playback and thoughtful UX.
-- [**IMCC Notes Downloader**](https://github.com/vanshnt/pdf-maxxing) — Chrome extension to bulk-download and organise study notes.
-- [**To-Do List**](https://github.com/vanshnt/web_todo-_list) — Lightweight browser-based task manager.
-- [**Password Manager**](https://github.com/vanshnt/password_manager) — Password management project.
-
-### CONNECT
-
-[LINKEDIN](https://www.linkedin.com/in/vansh-bijwani-290856271) · [GITHUB](https://github.com/vanshnt)
-
-<sub>PORTRAIT AUTO-SYNCED FROM THE GITHUB PROFILE · LAST DATA REFRESH: 2026-12-31</sub>
+<sub>Pixel Studio · made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=vanshnt">GitSkins</a></sub>
