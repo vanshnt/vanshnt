@@ -3,7 +3,7 @@
   <img src="profile/cards/pixel-room-dark.svg" width="100%" alt="vanshnt&#39;s pixel studio" />
 </picture></a>
 
-<sub>The window shows the weather in Pune right now (30°C, Clear). The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
+<sub>The window shows the weather in Pune right now (22°C, Clear). The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
 
 <a href="https://github.com/vanshnt">GitHub</a> · <a href="https://www.linkedin.com/in/vansh-bijwani-290856271">LinkedIn</a>
 
