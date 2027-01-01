@@ -5,7 +5,7 @@
 
 <sub>The window shows the weather in Pune right now (20°C, Clear). The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
 
-<a href="https://github.com/vanshnt">GitHub</a> · <a href="https://www.linkedin.com/in/vansh-bijwani-290856271">LinkedIn</a>
+<a href="https://github.com/vanshnt">GitHub</a>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/studio-about-light.svg" />
@@ -31,4 +31,4 @@
   <img src="profile/cards/studio-log-dark.svg" width="100%" alt="Last 52 weeks of contributions and streaks" />
 </picture>
 
-<sub>Pixel Studio · self-hosted SVG generator · last updated 2027-01-01</sub>
+
