@@ -204,8 +204,11 @@ function buildPixelRoom(mode) {
   const W = 960;
   const H = 480;
   const floorY = 382;
+  const wx = data.weather || { city: "Pune", tempC: 22, condition: "clear", label: "Clear", isDay: true, time: "" };
+  const isDay = wx.isDay !== false;
+  const cond = wx.condition || "clear";
 
-  let body = `<defs><clipPath id="roomClip"><rect x="0" y="0" width="${W}" height="${H}" rx="14"/></clipPath><clipPath id="screenClip"><rect x="364" y="176" width="232" height="108"/></clipPath></defs>`;
+  let body = `<defs><clipPath id="roomClip"><rect x="0" y="0" width="${W}" height="${H}" rx="14"/></clipPath><clipPath id="screenClip"><rect x="364" y="176" width="232" height="108"/></clipPath><clipPath id="winClip"><rect x="62" y="62" width="176" height="144"/></clipPath></defs>`;
   let scene = "";
 
   // Wallpaper vertical stripes
@@ -226,25 +229,68 @@ function buildPixelRoom(mode) {
     }
   }
 
-  // 4-Pane Window (left)
+  // 4-Pane Window (left) driven by live city weather
   scene += rect(44, 214, 212, 14, t.wood);
   scene += rect(44, 224, 212, 4, t.woodDark);
   scene += rect(54, 54, 192, 160, t.signFrame);
-  // Sky panes
-  const panes = [
-    [62, 62, 84, 68],
-    [154, 62, 84, 68],
-    [62, 138, 84, 68],
-    [154, 138, 84, 68]
-  ];
-  for (const [px, py, pw, ph] of panes) {
-    scene += rect(px, py, pw, ph, "#6db8ff");
+
+  let skyColor = isDay ? "#6db8ff" : "#152340";
+  if (cond === "cloudy" || cond === "fog") skyColor = isDay ? "#7e95ad" : "#1c2638";
+  if (cond === "rain" || cond === "storm") skyColor = isDay ? "#4f6885" : "#111a2e";
+
+  let winInner = rect(62, 62, 176, 144, skyColor);
+  if (!isDay) {
+    // Twinkling night pixel stars + crescent moon
+    const stars = [[78, 78], [110, 94], [134, 72], [86, 152], [122, 178], [176, 156], [220, 172]];
+    stars.forEach(([sx, sy], i) => {
+      winInner += rect(sx, sy, 4, 4, i % 2 === 0 ? "#f8fafc" : "#cbd5e1");
+    });
+    if (cond === "clear" || cond === "partly-cloudy") {
+      winInner += rect(196, 76, 22, 22, "#fde68a");
+      winInner += rect(204, 76, 14, 16, skyColor);
+    }
+  } else if (cond === "clear" || cond === "partly-cloudy") {
+    // Pixel sun in top-right pane
+    winInner += rect(194, 80, 28, 28, "#f7c948");
+    winInner += rect(198, 76, 20, 36, "#ffd859");
+    winInner += rect(190, 84, 36, 20, "#ffd859");
   }
-  // Pixel sun + drifting pixel cloud in top-right pane
-  scene += rect(194, 80, 28, 28, "#f7c948");
-  scene += rect(198, 76, 20, 36, "#ffd859");
-  scene += rect(190, 84, 36, 20, "#ffd859");
-  scene += `<g class="cloud-drift">${rect(172, 74, 34, 12, "#ffffff")}${rect(180, 68, 18, 6, "#ffffff")}${rect(176, 86, 28, 4, "#dcebfa")}</g>`;
+
+  if (cond === "clear" || cond === "partly-cloudy") {
+    winInner += `<g class="cloud-drift">${rect(172, 74, 34, 12, isDay ? "#ffffff" : "#94a3b8")}${rect(180, 68, 18, 6, isDay ? "#ffffff" : "#94a3b8")}${rect(176, 86, 28, 4, isDay ? "#dcebfa" : "#64748b")}</g>`;
+  }
+  if (cond === "partly-cloudy" || cond === "cloudy" || cond === "fog") {
+    winInner += `<g class="cloud-drift">${rect(74, 84, 46, 14, isDay ? "#f1f5f9" : "#64748b")}${rect(86, 76, 24, 8, isDay ? "#ffffff" : "#94a3b8")}</g>`;
+  }
+  if (cond === "cloudy" || cond === "rain" || cond === "storm" || cond === "snow") {
+    const cloudCol = cond === "rain" || cond === "storm" ? "#64748b" : "#cbd5e1";
+    const cloudTop = cond === "rain" || cond === "storm" ? "#94a3b8" : "#f8fafc";
+    winInner += `<g class="cloud-drift">${rect(162, 74, 58, 16, cloudCol)}${rect(174, 66, 32, 8, cloudTop)}${rect(76, 80, 52, 14, cloudCol)}${rect(88, 72, 26, 8, cloudTop)}</g>`;
+  }
+  if (cond === "fog") {
+    winInner += rect(66, 160, 168, 6, "rgba(255,255,255,0.28)");
+    winInner += rect(74, 180, 152, 6, "rgba(255,255,255,0.22)");
+  }
+  if (cond === "rain" || cond === "storm") {
+    const drops = [[78, 102], [102, 118], [126, 98], [166, 108], [192, 122], [216, 102], [86, 156], [118, 168], [174, 152], [208, 166]];
+    winInner += `<g class="rain-fall">${drops.map(([dx, dy]) => rect(dx, dy, 3, 12, "#93c5fd")).join("")}</g>`;
+  }
+  if (cond === "storm") {
+    winInner += `<polygon class="lightning" points="194,94 184,116 194,116 186,136 206,110 196,110" fill="#fde047"/>`;
+  }
+  if (cond === "snow") {
+    const flakes = [[82, 104], [114, 126], [174, 110], [206, 132], [94, 162], [130, 178], [182, 166], [216, 184]];
+    winInner += `<g class="rain-fall">${flakes.map(([fx, fy]) => rect(fx, fy, 5, 5, "#ffffff")).join("")}</g>`;
+  }
+
+  scene += `<g clip-path="url(#winClip)">${winInner}</g>`;
+  // Window crossbars over weather scene
+  scene += rect(146, 62, 8, 144, t.signFrame);
+  scene += rect(62, 130, 176, 8, t.signFrame);
+
+  // Subtle city weather badge below windowsill
+  const wxText = `${String(wx.city || "Pune").toUpperCase()} · ${wx.tempC !== null && wx.tempC !== undefined ? `${wx.tempC}°C ` : ""}${String(wx.label || "Clear").toUpperCase()}`;
+  scene += text(54, 245, wxText, 10.5, t.muted, 700);
 
   // Wall plaque with pixel-art username
   const label = (data.profile?.login || cfg.githubUsername || "VANSHNT").toUpperCase();
@@ -256,20 +302,21 @@ function buildPixelRoom(mode) {
   scene += rect(signX + 6, 52, signW - 12, 44, t.signFace);
   scene += renderPixelText(label, Math.round(signX + (signW - textW) / 2), 60, pxSize, t.signInk);
 
-  // Wall clock (top-right)
+  // Wall clock (top-right) synced to local city time
   const cx = 804;
   const cy = 96;
   scene += rect(cx - 28, cy - 34, 56, 68, t.signFrame);
   scene += rect(cx - 34, cy - 28, 68, 56, t.signFrame);
   scene += rect(cx - 24, cy - 28, 48, 56, t.signFace);
   scene += rect(cx - 28, cy - 24, 56, 48, t.signFace);
-  // Hour & minute pixel hands
+  const timeMatch = String(wx.time || "").match(/T(\d{2}):(\d{2})/);
+  const hr = timeMatch ? Number(timeMatch[1]) % 12 : 10;
+  const min = timeMatch ? Number(timeMatch[2]) : 10;
+  const hrAngle = ((hr + min / 60) * 30 - 90) * (Math.PI / 180);
+  const minAngle = (min * 6 - 90) * (Math.PI / 180);
+  scene += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(hrAngle) * 12).toFixed(1)}" y2="${(cy + Math.sin(hrAngle) * 12).toFixed(1)}" stroke="${t.signInk}" stroke-width="3.5" stroke-linecap="square"/>`;
+  scene += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(minAngle) * 18).toFixed(1)}" y2="${(cy + Math.sin(minAngle) * 18).toFixed(1)}" stroke="${t.signInk}" stroke-width="2.5" stroke-linecap="square"/>`;
   scene += rect(cx - 2, cy - 2, 4, 4, t.signInk);
-  scene += rect(cx - 10, cy - 10, 4, 4, t.signInk);
-  scene += rect(cx - 6, cy - 6, 4, 4, t.signInk);
-  scene += rect(cx + 2, cy - 6, 4, 4, t.signInk);
-  scene += rect(cx + 6, cy - 10, 4, 4, t.signInk);
-  scene += rect(cx + 10, cy - 14, 4, 4, t.signInk);
 
   // Desk lamp + subtle light cone
   scene += `<polygon points="310,192 346,192 372,298 284,298" fill="${mode === "dark" ? "rgba(255,220,120,0.08)" : "rgba(255,215,100,0.14)"}" />`;
@@ -363,10 +410,14 @@ function buildPixelRoom(mode) {
   const css = `
     .commit-scroll { animation: scrollLog ${Math.max(10, commitLines.length * 2.2)}s linear infinite; }
     .cloud-drift { animation: drift 9s ease-in-out infinite alternate; }
+    .rain-fall { animation: rainDrop 1.2s linear infinite; }
+    .lightning { animation: flash 4s infinite; }
     .steam-rise { animation: steam 3.2s ease-in-out infinite; }
     .cat-z { animation: sleepZ 2.6s ease-in-out infinite; }
     @keyframes scrollLog { from { transform: translateY(0px); } to { transform: translateY(-${scrollDist}px); } }
     @keyframes drift { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+    @keyframes rainDrop { from { transform: translateY(-10px); opacity: 0.9; } to { transform: translateY(14px); opacity: 0.2; } }
+    @keyframes flash { 0%,92%,100% { opacity: 0; } 94%,98% { opacity: 1; } }
     @keyframes steam { 0%,100% { transform: translateY(0px); opacity: 0.7; } 50% { transform: translateY(-6px); opacity: 0.25; } }
     @keyframes sleepZ { 0%,100% { transform: translateY(0px); opacity: 0.85; } 50% { transform: translateY(-5px); opacity: 0.35; } }
   `;
@@ -529,9 +580,12 @@ for (let i = 0; i < featured.length; i += 2) {
   cardRows.push(row.join(" "));
 }
 
+const wx = data.weather || { city: "Pune", tempC: null, label: "Clear" };
+const wxSummary = wx.tempC !== null && wx.tempC !== undefined ? ` (${wx.tempC}°C, ${wx.label})` : "";
+
 const md = `<a href="${esc(cfg.links?.github || `https://github.com/${cfg.githubUsername}`)}">${pic("pixel-room", `${cfg.githubUsername}'s pixel studio`)}</a>
 
-<sub>The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
+<sub>The window shows the weather in ${esc(wx.city || "Pune")} right now${esc(wxSummary)}. The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
 
 <a href="${esc(cfg.links?.github || `https://github.com/${cfg.githubUsername}`)}">GitHub</a> · <a href="${esc(cfg.links?.linkedin || "#")}">LinkedIn</a>
 

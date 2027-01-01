@@ -131,12 +131,53 @@ async function fetchContributions(username) {
   return { total: 0, prs: null, days: [], current: 0, best: 0 };
 }
 
+function mapWeatherCode(code) {
+  if (code === 0) return { condition: "clear", label: "Clear" };
+  if (code === 1 || code === 2) return { condition: "partly-cloudy", label: "Partly cloudy" };
+  if (code === 3) return { condition: "cloudy", label: "Cloudy" };
+  if (code === 45 || code === 48) return { condition: "fog", label: "Foggy" };
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { condition: "rain", label: "Rainy" };
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { condition: "snow", label: "Snowy" };
+  if (code >= 95) return { condition: "storm", label: "Stormy" };
+  return { condition: "clear", label: "Clear" };
+}
+
+async function fetchWeather(rawLocation) {
+  const city = String(rawLocation || "Pune").split(",")[0].trim() || "Pune";
+  try {
+    const geo = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`
+    ).then(r => (r.ok ? r.json() : null));
+    const place = geo?.results?.[0];
+    if (!place) return { city, tempC: null, code: 0, condition: "clear", label: "Clear", isDay: true, time: "" };
+    const wx = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code,is_day&timezone=auto`
+    ).then(r => (r.ok ? r.json() : null));
+    const cur = wx?.current;
+    if (!cur) return { city: place.name || city, tempC: null, code: 0, condition: "clear", label: "Clear", isDay: true, time: "" };
+    const mapped = mapWeatherCode(Number(cur.weather_code ?? 0));
+    return {
+      city: place.name || city,
+      tempC: Math.round(Number(cur.temperature_2m)),
+      code: Number(cur.weather_code ?? 0),
+      condition: mapped.condition,
+      label: mapped.label,
+      isDay: cur.is_day !== 0,
+      time: cur.time || ""
+    };
+  } catch {
+    return { city, tempC: null, code: 0, condition: "clear", label: "Clear", isDay: true, time: "" };
+  }
+}
+
 const [user, repos, events, contributions] = await Promise.all([
   getJson(`https://api.github.com/users/${cfg.githubUsername}`),
   getJson(`https://api.github.com/users/${cfg.githubUsername}/repos?per_page=100&sort=pushed`),
   getJson(`https://api.github.com/users/${cfg.githubUsername}/events/public?per_page=100`).catch(() => []),
   fetchContributions(cfg.githubUsername)
 ]);
+
+const weather = await fetchWeather(user.location || cfg.location || "Pune, India");
 
 const totals = {
   repos: user.public_repos,
@@ -214,6 +255,7 @@ const data = {
     location: user.location || cfg.location || ""
   },
   totals,
+  weather,
   contributions,
   languages,
   commits,
